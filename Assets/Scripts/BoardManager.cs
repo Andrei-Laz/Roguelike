@@ -19,6 +19,8 @@ public class BoardManager : MonoBehaviour
     private CellData[,] _boardData;
 
     private Grid _grid;
+
+    public PlayerController player;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,6 +30,7 @@ public class BoardManager : MonoBehaviour
         _grid = GetComponentInChildren<Grid>();
         
         GenerateTileMap();
+        player.Spawn(this, new Vector2Int(1, 1));
     }
 
     // Update is called once per frame
@@ -39,6 +42,15 @@ public class BoardManager : MonoBehaviour
     public Vector3 CellToWorld(Vector2Int cellIndex)
     {
         return _grid.GetCellCenterWorld((Vector3Int)cellIndex);
+    }
+
+    public CellData GetCellData(Vector2Int cellIndex)
+    {
+        if (cellIndex.x < 0 || cellIndex.x >= _width || cellIndex.y < 0 || cellIndex.y >= _height)
+        {
+            return null;
+        }
+        return _boardData[cellIndex.x, cellIndex.y];
     }
     
     void GenerateTileMap()
